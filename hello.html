@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131f">
+  <title>Hello, world! — a little moment of wonder</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+    :root { color-scheme: dark; font-family: 'DM Sans', sans-serif; background: #10131f; color: #f7f6fb; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; overflow: hidden; background: #10131f; }
+    .scene { position: relative; isolation: isolate; display: grid; min-height: 100vh; place-items: center; padding: 32px; overflow: hidden; }
+    .scene::before, .scene::after { content: ''; position: absolute; z-index: -1; width: min(62vw, 760px); aspect-ratio: 1; border-radius: 50%; filter: blur(2px); pointer-events: none; }
+    .scene::before { top: -42%; left: -19%; background: radial-gradient(circle, rgba(102, 74, 219, .42), rgba(102, 74, 219, 0) 68%); }
+    .scene::after { right: -22%; bottom: -55%; background: radial-gradient(circle, rgba(31, 177, 190, .22), rgba(31, 177, 190, 0) 69%); }
+    .grain { position: absolute; z-index: -1; inset: 0; opacity: .15; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E"); }
+    .topline { position: absolute; top: 34px; left: 5.5vw; right: 5.5vw; display: flex; align-items: center; justify-content: space-between; color: #aaaab9; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+    .brand { display: flex; gap: 10px; align-items: center; color: #f7f6fb; font-weight: 700; letter-spacing: .03em; text-transform: none; }
+    .brand-mark { width: 25px; height: 25px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.2); border-radius: 8px; background: rgba(255,255,255,.06); color: #c9baff; }
+    .status { display: flex; align-items: center; gap: 9px; }
+    .status::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #73dbb1; box-shadow: 0 0 12px #73dbb1; }
+    main { width: min(100%, 820px); text-align: center; transform: translateY(-5px); }
+    .eyebrow { display: inline-flex; gap: 9px; align-items: center; margin-bottom: 27px; color: #c1b5fc; font-size: 12px; font-weight: 600; letter-spacing: .19em; text-transform: uppercase; }
+    .eyebrow span { width: 22px; height: 1px; background: linear-gradient(90deg, transparent, #a99af6); }
+    h1 { margin: 0; font-family: 'Manrope', sans-serif; font-size: clamp(68px, 12.5vw, 150px); line-height: .98; font-weight: 600; letter-spacing: -.09em; }
+    h1 .hello { color: #fff; }
+    h1 .world { background: linear-gradient(100deg, #c9baff 8%, #9b9bff 48%, #80d5d1 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .period { color: #a99af6; }
+    .subtitle { max-width: 510px; margin: 27px auto 0; color: #a9a9b9; font-size: clamp(15px, 2vw, 18px); line-height: 1.75; }
+    .rule { width: 48px; height: 1px; margin: 35px auto 23px; background: linear-gradient(90deg, transparent, rgba(201,186,255,.8), transparent); }
+    .caption { color: #737586; font-size: 12px; letter-spacing: .11em; text-transform: uppercase; }
+    .sparkle { position: absolute; color: #c7b8ff; opacity: .8; animation: float 5s ease-in-out infinite; }
+    .sparkle.one { top: 27%; left: 19%; font-size: 16px; }
+    .sparkle.two { top: 34%; right: 20%; color: #83d3d1; font-size: 11px; animation-delay: -2s; }
+    .sparkle.three { bottom: 24%; left: 26%; color: #eee5be; font-size: 10px; animation-delay: -3.5s; }
+    .sparkle.four { right: 25%; bottom: 29%; font-size: 17px; animation-delay: -1s; }
+    footer { position: absolute; bottom: 34px; left: 5.5vw; right: 5.5vw; display: flex; justify-content: space-between; color: #77798a; font-size: 12px; }
+    footer span:last-child { color: #a5a6b6; }
+    @keyframes float { 0%, 100% { transform: translateY(0) rotate(0); opacity: .55; } 50% { transform: translateY(-9px) rotate(12deg); opacity: 1; } }
+    @media (max-width: 560px) { .scene { padding: 24px; } .topline { top: 24px; left: 24px; right: 24px; } .topline .status { display: none; } .sparkle.one { left: 9%; top: 24%; } .sparkle.two { right: 9%; top: 30%; } .sparkle.three { left: 12%; bottom: 25%; } .sparkle.four { right: 11%; bottom: 24%; } footer { left: 24px; right: 24px; bottom: 24px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <div class="grain" aria-hidden="true"></div>
+    <header class="topline">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">✳</span> Tiny beginnings</div>
+      <div class="status">A good place to start</div>
+    </header>
+    <span class="sparkle one" aria-hidden="true">✦</span>
+    <span class="sparkle two" aria-hidden="true">✧</span>
+    <span class="sparkle three" aria-hidden="true">✧</span>
+    <span class="sparkle four" aria-hidden="true">✦</span>
+    <main>
+      <div class="eyebrow"><span></span> A small beginning <span></span></div>
+      <h1><span class="hello">Hello,</span><br><span class="world">world</span><span class="period">.</span></h1>
+      <p class="subtitle">Every great idea starts with a first line.<br>Here’s to wherever this one takes you.</p>
+      <div class="rule" aria-hidden="true"></div>
+      <div class="caption">Make something wonderful</div>
+    </main>
+    <footer><span>01 / 01</span><span>Made for the moment</span></footer>
+  </div>
+</body>
+</html>
